@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DATABASE MONITOR — DESIGN SYSTEM
+   The single source of truth for the app's look.
+   Every color, font and radius used anywhere in the UI is
+   defined here as a token; components only reference tokens
+   (bg-surface, text-ink-2, border-border, --color-chart-1 …).
+   Edit this file and the whole app follows.
+   ============================================================ */
+
+@theme {
+  /* ---- Typography ---------------------------------------- */
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* ---- Surfaces (dark theme) ------------------------------ */
+  --color-page: #0d0d0d;      /* app background            */
+  --color-surface: #1a1a19;   /* cards, panels             */
+  --color-raised: #232322;    /* hover states, chips       */
+  --color-inset: #131312;     /* input wells               */
+
+  /* ---- Lines ---------------------------------------------- */
+  --color-border: rgb(255 255 255 / 0.1);  /* hairline rings   */
+  --color-grid: #2c2c2a;                   /* chart gridlines  */
+  --color-axis: #383835;                   /* chart baseline   */
+
+  /* ---- Ink (text) ------------------------------------------
+     Text always wears an ink token, never a series color.   */
+  --color-ink: #ffffff;       /* primary                   */
+  --color-ink-2: #c3c2b7;     /* secondary                 */
+  --color-ink-3: #898781;     /* muted, labels, axis text  */
+
+  /* ---- Accent --------------------------------------------- */
+  --color-accent: #3987e5;
+  --color-accent-deep: #1c5cab;   /* primary button fill    */
+  --color-accent-hover: #256abf;
+
+  /* ---- Status (reserved for state — never series colors) -- */
+  --color-good: #0ca30c;
+  --color-warning: #fab219;
+  --color-serious: #ec835a;
+  --color-critical: #d03b3b;
+
+  /* ---- Chart series (fixed order, CVD-validated) ----------- */
+  --color-chart-1: #3987e5;   /* blue    */
+  --color-chart-2: #008300;   /* green   */
+  --color-chart-3: #d55181;   /* magenta */
+  --color-chart-4: #c98500;   /* yellow  */
+
+  /* ---- Radii ----------------------------------------------- */
+  --radius-card: 10px;
+  --radius-control: 7px;
+}
+
+/* ---- Base ------------------------------------------------- */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink-2);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+  cursor: default;
+}
+
+input,
+textarea {
+  user-select: text;
+}
+
+/* Recessive scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-raised);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-axis);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Focus ring — accent, visible on keyboard focus only */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
